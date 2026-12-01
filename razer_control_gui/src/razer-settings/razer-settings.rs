@@ -891,7 +891,28 @@ fn show_first_run_donation_dialog(window: &adw::ApplicationWindow) {
     dialog.present(Some(window));
 }
 
+/// GTK's Vulkan renderer probes the GPUs and wakes a runtime-suspended NVIDIA
+/// dGPU on hybrid laptops (#42). Default to the GL renderer without Vulkan so
+/// opening the settings window keeps the dGPU asleep. Both variables can still
+/// be overridden from the environment.
+fn prefer_dgpu_friendly_renderer() {
+    // SAFETY: called first thing in main, before any other thread exists.
+    unsafe {
+        if std::env::var_os("GSK_RENDERER").is_none() {
+            std::env::set_var("GSK_RENDERER", "gl");
+        }
+        match std::env::var("GDK_DISABLE") {
+            Ok(v) if v.split(',').any(|f| f.trim() == "vulkan") => {}
+            Ok(v) if !v.trim().is_empty() => {
+                std::env::set_var("GDK_DISABLE", format!("{v},vulkan"))
+            }
+            _ => std::env::set_var("GDK_DISABLE", "vulkan"),
+        }
+    }
+}
+
 fn main() {
+    prefer_dgpu_friendly_renderer();
     setup_panic_hook();
 
     // Shared sensor state for tray tooltip
