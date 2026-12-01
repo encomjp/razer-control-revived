@@ -1,5 +1,5 @@
 Name:           razercontrol-revived
-Version:        0.3.6
+Version:        0.3.7
 Release:        1%{?dist}
 Summary:        Razer Laptop Control - Revived
 
@@ -92,6 +92,9 @@ fi
 %systemd_user_postun_with_restart razercontrol.service
 
 %changelog
+* Tue Dec 01 2026 EncomJP <encomjp@users.noreply.github.com> - 0.3.7-1
+- razer-settings: default to the GL renderer without Vulkan so opening the window no longer wakes a suspended NVIDIA dGPU (#42)
+
 * Sat Sep 26 2026 EncomJP <encomjp@users.noreply.github.com> - 0.3.6-1
 - Fix Silent power mode: send EC value 0x05 instead of 0x03, fall back to Custom Low/Low (#39)
 - Fix daemon CPU spin after session D-Bus restart (#37)

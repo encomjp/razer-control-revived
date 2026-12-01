@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.7 (2026-12-01)
+
+### Bug Fixes
+
+- **razer-settings no longer wakes a suspended NVIDIA dGPU** — GTK's Vulkan
+  renderer probed the GPUs on startup. razer-settings now defaults to
+  `GSK_RENDERER=gl` and `GDK_DISABLE=vulkan`; both can still be overridden from
+  the environment. Thanks @UnLovedCookie for the report and workaround (#42)
+
 ## 0.3.6 (2026-09-26)
 
 ### Bug Fixes

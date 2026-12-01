@@ -27,7 +27,7 @@ If you find this project useful, please consider supporting its development:
 
 ## 📥 Downloads
 
-**[⬇️ Download Latest Release (v0.3.6)](https://github.com/encomjp/razer-control-revived/releases/tag/v0.3.6)**
+**[⬇️ Download Latest Release (v0.3.7)](https://github.com/encomjp/razer-control-revived/releases/tag/v0.3.7)**
 
 | Package | Best For | Description |
 |---------|----------|-------------|
@@ -37,19 +37,19 @@ If you find this project useful, please consider supporting its development:
 
 ### Debian / Ubuntu
 ```bash
-sudo apt install ./razercontrol-revived_0.3.6_amd64.deb
+sudo apt install ./razercontrol-revived_0.3.7_amd64.deb
 ```
 
 ### Fedora / RHEL
 ```bash
-sudo dnf install ./razercontrol-revived-0.3.6-1.fc41.x86_64.rpm
+sudo dnf install ./razercontrol-revived-0.3.7-1.fc41.x86_64.rpm
 ```
 
 ### All Other Distributions (tarball)
 
 ```bash
-tar -xzf razer-control-0.3.6-x86_64.tar.gz
-cd razer-control-0.3.6-x86_64
+tar -xzf razer-control-0.3.7-x86_64.tar.gz
+cd razer-control-0.3.7-x86_64
 sudo ./install.sh
 ```
 
