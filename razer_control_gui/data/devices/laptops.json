@@ -339,7 +339,7 @@
         "name": "Blade 18 2026",
         "vid": "1532",
         "pid": "02E1",
-        "features": ["logo", "boost", "bho"],
+        "features": ["logo", "boost", "bho", "per_key_rgb"],
         "fan": [2200, 5000]
     },
     {
